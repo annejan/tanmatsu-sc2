@@ -1,0 +1,59 @@
+# The Ur-Quan Masters on the Tanmatsu: notes
+
+## The human's answers
+
+- 2026-12-19: "The Ur-Quan Masters (Star Control II) would be a fun port".
+- 2026-12-19: "let's go": vanilla UQM and all proposed defaults confirmed.
+
+## Decisions (confirmed 2026-12-19)
+
+- Engine: vanilla UQM, https://git.code.sf.net/p/sc2/uqm at 3ec5f47
+  (version 0.8.0 plus later fixes), as an unchanged submodule.
+- Platform: SDL 2 path. Model: tanmatsu-keen (SDL 2 submodule for surfaces
+  and blitters, `port/sdl2_*.c` for the rest) with tanmatsu-port-kit.
+- Build defines: `GFXMODULE_SDL THREADLIB_SDL USE_INTERNAL_MIKMOD HAVE_ZIP
+  HAVE_OGG ZLIB_CONST`. Integer Vorbis decoder (Tremor, `OVCODEC_TREMOR`).
+- Left out: netplay, OpenGL, OpenAL, MMX/SSE/3DNow scalers, `libs/cdp`,
+  `abxadec`, `msgbox_win.c`.
+- Data: `uqm-0.8.0-content.uqm` (11.5 MB zip, 10,559 files) on the SD card.
+
+## Feasibility, measured on the PC (2026-12-19). Nothing ran on the badge yet
+
+- Engine objects with riscv32-esp-elf GCC 15.2.0: text 843,359 bytes at -Os,
+  1,039,813 at -O2; data 26,047; bss 1,107,612. Without SDL, libpng, zlib,
+  Vorbis and ESP-IDF.
+- Biggest bss: `dcqueue.c` 589,876 (16384 draw commands; upstream has a
+  512-entry variant), `plangen.c` 202,500, `scalers.c` 149,512.
+- Peak heap on x86-64 with SDL's software renderer: 7.3 MB at the menu,
+  10.6 MB in a new game (Sol system, star map). This includes desktop X11
+  and SDL overhead. Not measured: Super Melee, conversations, planet landings.
+- The game draws 320x240 in 32-bit colour. Battle runs at 24 frames a second
+  by design (`BATTLE_FRAME_RATE`).
+- Desktop OpenGL adds about 30 MB to the heap: measure with
+  `SDL_RENDER_DRIVER=software SDL_FRAMEBUFFER_ACCELERATION=0`.
+
+## Known traps
+
+- `uqm.c` calls `Alarm_init()` without its header: build it with
+  `-include libs/alarm.h`.
+- The content needs a file `version` next to `packages/`; the release zip does
+  not have it.
+- The zip's central directory (10,559 entries) is read at every start: expect
+  this to be the slow part of the start from the SD card.
+
+## Badge protocol
+
+- Ask the human before the first use. Claim with `sd_folders` `/sd/uqm` (and
+  `/sd/apps/com.annejan.uqm` for an install on the card).
+- Card layout: `/uqm/packages/uqm-0.8.0-content.uqm`, `/uqm/addons/`,
+  `/uqm/user/` (settings, saves). Logs: `/uqm/log.txt` (port), `/uqm/game.txt`
+  (the engine's own messages).
+
+## Builds
+
+- Build 1 (2026-12-19), not on the badge yet. Debug 1,678,608 bytes, release
+  1,544,944. No Vorbis decoder: MOD music only. On the PC, port/uqm_video.c
+  with the real content shows the title, the menu and the fades correctly.
+  Tasks: game and sound decoder on core 0; drawing, panel and mixer on core 1.
+
+## Lessons for the skill

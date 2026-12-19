@@ -1,0 +1,11 @@
+[submodule "port-kit"]
+	path = port-kit
+	url = https://github.com/annejan/tanmatsu-port-kit
+[submodule "components/uqm/uqm"]
+	path = components/uqm/uqm
+	url = https://git.code.sf.net/p/sc2/uqm
+	shallow = true
+[submodule "components/uqm/SDL"]
+	path = components/uqm/SDL
+	url = https://github.com/libsdl-org/SDL.git
+	shallow = true

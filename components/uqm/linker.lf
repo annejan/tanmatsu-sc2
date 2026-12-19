@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 Anne Jan Brouwer
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# UQM's and SDL's static data without start values (1.1 MB) goes to PSRAM.
+# The port's own files keep theirs in internal RAM.
+# Needs CONFIG_SPIRAM_ALLOW_BSS_SEG_EXTERNAL_MEMORY=y.
+
+[scheme:uqm_extram_bss]
+entries:
+    bss -> extern_ram
+    common -> extern_ram
+
+[mapping:uqm]
+archive: libuqm.a
+entries:
+    if ESP_ALLOW_BSS_SEG_EXTERNAL_MEMORY = y:
+        * (uqm_extram_bss)
+        sdl2_audio (default)
+        sdl2_core (default)
+        sdl2_events (default)
+        uqm_sdcache (default)
+        uqm_tanmatsu (default)
+        uqm_video (default)
