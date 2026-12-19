@@ -72,6 +72,20 @@ foreach(f SDL_error SDL_hints SDL_list SDL_log atomic/SDL_atomic atomic/SDL_spin
         video/SDL_surface)
     list(APPEND sdl_srcs ${SDL}/src/${f}.c)
 endforeach()
+# Each destination surface has a list of the blit maps that point at it, and
+# SDL changes it without a lock. UQM draws from two threads: one thread freed
+# the colour table that the other was using (a crash in Blit1to4Key).
+set(SDL_PIXELS ${CMAKE_CURRENT_BINARY_DIR}/uqm_patched/SDL_pixels.c)
+if(NOT CMAKE_BUILD_EARLY_EXPANSION)
+    execute_process(
+        COMMAND ${CMAKE_COMMAND} -DIN=${SDL}/src/video/SDL_pixels.c -DOUT=${SDL_PIXELS}
+            -P ${CMAKE_CURRENT_LIST_DIR}/patch_sdl_pixels.cmake
+        COMMAND_ERROR_IS_FATAL ANY)
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${SDL}/src/video/SDL_pixels.c
+        ${CMAKE_CURRENT_LIST_DIR}/patch_sdl_pixels.cmake)
+endif()
+list(REMOVE_ITEM sdl_srcs ${SDL}/src/video/SDL_pixels.c)
+list(APPEND sdl_srcs ${SDL_PIXELS})
 
 set(port_srcs
     port/sdl2_audio.c
@@ -108,7 +122,7 @@ set_property(SOURCE ${U}/uqm.c APPEND PROPERTY COMPILE_OPTIONS -include ${U}/lib
 
 # SDL's own sources: no dynamic API (SDL_Foo, not SDL_Foo_REAL).
 set_property(SOURCE ${sdl_srcs} APPEND PROPERTY COMPILE_DEFINITIONS DYNAPI_NEEDS_DLOPEN)
-set_property(SOURCE ${sdl_srcs} APPEND PROPERTY COMPILE_OPTIONS -I${SDL}/src)
+set_property(SOURCE ${sdl_srcs} APPEND PROPERTY COMPILE_OPTIONS -I${SDL}/src -I${SDL}/src/video)
 # Other people's code: no warnings.
 set_property(SOURCE ${uqm_srcs} ${sdl_srcs} ${vorbis_srcs} APPEND PROPERTY COMPILE_OPTIONS -w)
 

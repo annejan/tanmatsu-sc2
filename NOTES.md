@@ -77,6 +77,14 @@
   Crash at the power button, debug build only: the profiler sampled the game
   task after that task had ended ('Load access fault', tpk_profiler.c:57).
 - Build 3: the game's task parks at its end instead of going away.
+  Played (2026-12-19, ELF 0f6b7824f): crashed while loading a saved game,
+  'Load access fault' in SDL's Blit1to4Key, game task: the colour table of
+  the blit map was NULL. SDL 2 keeps, per destination surface, a list of the
+  blit maps that point at it, and changes it without a lock. UQM's game and
+  drawing threads both blit; its image locks do not cover that list.
+- Build 4: a recursive lock around the list (patch_sdl_pixels.cmake). On the
+  PC (docs/sdl-blitmap-race/race.c), 10 s runs: SDL as it is crashed 3 of 3;
+  patched, 3 of 3 survived about 10 million blits. Not on the badge yet.
 
 ## Lessons for the skill
 
@@ -97,3 +105,8 @@
 - Keen's SDL 2 split (SDL's own surfaces and blitters, the rest in port files)
   carried over to a second engine and played on its first boot. Source:
   components/uqm/CMakeLists.txt. Badge: yes. Belongs: scaffold.md.
+- SDL 2.32.10 blits from two threads race, also between different surfaces
+  (SDL_InvalidateMap and the list_blitmap of the destination): a NULL colour
+  table in Blit1to4Key. A port whose engine blits from two threads needs the
+  lock of components/uqm/patch_sdl_pixels.cmake. Badge: the crash yes, the fix
+  not yet. Belongs: symptoms/3-crash-at-load.md.

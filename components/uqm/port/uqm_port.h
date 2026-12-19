@@ -34,6 +34,11 @@ void uqm_events_stop(void);
 /// Queue SDL_QUIT for the game's next poll. From any task.
 void uqm_events_push_quit(void);
 
+// ---- port/sdl2_core.c ----
+/// Around SDL's lists of blit maps. Recursive.
+void uqm_blit_map_lock(void);
+void uqm_blit_map_unlock(void);
+
 // ---- port/uqm_pad.c ----
 /// USB game controllers and keyboards. A keyboard's keys go to bsp_queue.
 void uqm_pad_start(QueueHandle_t bsp_queue);

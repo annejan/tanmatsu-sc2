@@ -186,6 +186,9 @@ void app_main(void) {
 #endif
     // The game's own messages go to stderr. In a release build too: they name
     // the reason when the game stops with an error.
+    // The last run's stay in game.old.txt, for the start after a crash.
+    remove(UQM_DIR "/game.old.txt");
+    rename(UQM_DIR "/game.txt", UQM_DIR "/game.old.txt");
     FILE* game_log = fopen(UQM_DIR "/game.txt", "w");
     if (game_log != NULL) {
         setvbuf(game_log, NULL, _IOLBF, 512);

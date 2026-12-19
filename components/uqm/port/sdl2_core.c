@@ -522,6 +522,19 @@ struct SDL_semaphore {
     Uint32                     count;  // until h is made
 };
 
+// The lock of SDL's lists of blit maps (components/uqm/patch_sdl_pixels.cmake).
+static SemaphoreHandle_t volatile blit_map_mutex;
+
+void uqm_blit_map_lock(void)
+{
+    xSemaphoreTakeRecursive(first_use(&blit_map_mutex, make_mutex, 0), portMAX_DELAY);
+}
+
+void uqm_blit_map_unlock(void)
+{
+    xSemaphoreGiveRecursive(blit_map_mutex);
+}
+
 static SemaphoreHandle_t make_sem(UBaseType_t initial)
 {
     return xSemaphoreCreateCounting(SEM_MAX_COUNT, initial);
