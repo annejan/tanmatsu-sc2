@@ -51,9 +51,23 @@
 
 ## Builds
 
-- Build 1 (2026-12-19), not on the badge yet. Debug 1,678,608 bytes, release
+- Build 1 (2026-12-19), Debug 1,678,608 bytes, release
   1,544,944. No Vorbis decoder: MOD music only. On the PC, port/uqm_video.c
   with the real content shows the title, the menu and the fades correctly.
+  First run on the badge (2026-12-19, ELF 1f10fb476, installed on the card):
+  it plays, with music; the player left through the game's own Quit and the
+  badge went back to the launcher. 137 s, no crash. The game's tasks start
+  4.5 s after the boot (the 10,559-entry index is no problem). 1.5 to 32
+  pictures/s (the game only draws changes), 5 to 12.5 ms to make one, mixer
+  under 4% of a core, at least 21.9 MB PSRAM and 306 KB internal RAM free.
   Tasks: game and sound decoder on core 0; drawing, panel and mixer on core 1.
 
 ## Lessons for the skill
+
+- A badgelink upload of 11.5 MB timed out at 63% with the default chunk
+  time-out of 0.5 s; `--chunk-timeout 5 --xfer-timeout 30` finished it in under
+  6 minutes. Source: first install, 2026-12-19. Badge: yes. Belongs:
+  storage-memory.md.
+- Keen's SDL 2 split (SDL's own surfaces and blitters, the rest in port files)
+  carried over to a second engine and played on its first boot. Source:
+  components/uqm/CMakeLists.txt. Badge: yes. Belongs: scaffold.md.

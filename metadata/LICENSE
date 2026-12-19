@@ -1,0 +1,30 @@
+The Ur-Quan Masters for Tanmatsu
+================================
+
+The Ur-Quan Masters for Tanmatsu is built from The Ur-Quan Masters
+(https://sc2.sourceforge.net), the open-source release of Star Control II
+(Toys for Bob, 1992). The app holds no game content.
+
+The app as a whole is under the GNU General Public License, version 3 or
+later (LICENSES/GPL-3.0-or-later.txt), because parts of the port are. Each
+part keeps its own licence:
+
+1. The Ur-Quan Masters (components/uqm/uqm, a git submodule) is copyright
+   (c) 1992, 2002 Toys for Bob, Inc. and the UQM contributors, under the GNU
+   General Public License, version 2 or later (its sc2/COPYING). It bundles
+   MikMod, under the GNU Lesser General Public License or the GNU Library
+   General Public License (see the file headers).
+2. SDL 2 (components/uqm/SDL, a git submodule; its surfaces and blitters
+   only) is copyright (c) Sam Lantinga and contributors, under the zlib
+   licence.
+3. libpng and zlib (Espressif's component registry) are under the libpng and
+   zlib licences.
+4. The Tanmatsu port (main, components/uqm/port and the build files) is
+   copyright (c) 2026 Anne Jan Brouwer, under the licence each file names.
+5. tanmatsu-port-kit (port-kit, a git submodule): each component names its
+   licence.
+
+The game's content (voices, dialogue, graphics, sounds and music) is
+copyright (c) 1992, 1993, 2002 Toys for Bob, Inc. or its creators, under the
+Creative Commons Attribution-NonCommercial-ShareAlike 2.5 licence. It is not
+part of this repository or of the app.
