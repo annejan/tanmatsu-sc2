@@ -52,6 +52,16 @@ void uqm_tanmatsu_game_task(TaskHandle_t task)
 #endif
 }
 
+// The profiler and the heartbeat read the game task's control block until the
+// app leaves, so that task must not go away: it crashed the profiler when the
+// power button stopped the game.
+void uqm_tanmatsu_thread_ends(void)
+{
+    while (xTaskGetCurrentTaskHandle() == game_handle) {
+        vTaskDelay(portMAX_DELAY);
+    }
+}
+
 // UQM's main thread: it starts the game's own thread, then handles the events
 // and draws what the game queues.
 static void draw_task(void* arg)

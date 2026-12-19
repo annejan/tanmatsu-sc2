@@ -326,6 +326,7 @@ static void thread_entry(void* arg)
         // The waiter frees t: do not touch it after this.
         xSemaphoreGive(t->done);
     }
+    uqm_tanmatsu_thread_ends();
     vTaskDeleteWithCaps(NULL);
 }
 

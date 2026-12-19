@@ -61,3 +61,5 @@ void uqm_video_stop(void);
 void uqm_tanmatsu_leave(void);
 /// The game's own task, for the heartbeat and the profiler.
 void uqm_tanmatsu_game_task(TaskHandle_t task);
+/// The calling thread is about to end. Does not return for the game's thread.
+void uqm_tanmatsu_thread_ends(void);

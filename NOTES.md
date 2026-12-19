@@ -70,7 +70,20 @@
   The voice pack (115 MB) is not on this PC; its name on SourceForge is
   uqm-0.8.0-voice.uqm.
 
+  Played (2026-12-19, ELF 89bf10251, 388 s of log): Super Melee smooth with
+  clean sound, 3DO music, starbase voices, save and load all good (the
+  human). Gamepad not tested. Battles hold 24 pictures/s, 5.4 ms each; mixer
+  at most 5.1% of a core; at least 19.2 MB PSRAM and 262 KB internal free.
+  Crash at the power button, debug build only: the profiler sampled the game
+  task after that task had ended ('Load access fault', tpk_profiler.c:57).
+- Build 3: the game's task parks at its end instead of going away.
+
 ## Lessons for the skill
+
+- tpk_profiler reads the target's control block until tpk_profiler_stop(). A
+  game whose task returns before the app stops crashes it: park the task.
+  Source: uqm_tanmatsu.c uqm_tanmatsu_thread_ends(). Badge: the crash yes, the
+  fix not yet. Belongs: diagnostics.md.
 
 - Tremor and `int32_t`: with this compiler `int32_t` is `long`, so
   `ogg_int32_t` must be `int` in config_types.h. Source:
