@@ -13,7 +13,8 @@
 //   Fn + Left, Right Home, End
 //   Fn + Backspace  Delete
 // The volume keys change the speaker volume; the power button leaves.
-// There is no mouse and no joystick yet.
+// There is no mouse: the game does not use one. A USB game controller sends
+// keys (port/uqm_pad.c).
 
 #include <SDL.h>
 
@@ -660,6 +661,7 @@ void uqm_events_start(void)
         ESP_LOGE(TAG, "No input queue from the BSP");
         return;
     }
+    uqm_pad_start(bsp_queue);
     if (game_queue == NULL) {
         game_queue = xQueueCreate(256, sizeof(bsp_input_event_t));
         if (game_queue == NULL) {
@@ -731,6 +733,9 @@ void SDL_PumpEvents(void)
                 break;
             default: break;
         }
+    }
+    if (room() > 16) {
+        uqm_pad_poll(push_key);
     }
     if (drain_lost && (input == NULL || uxQueueMessagesWaiting(input) == 0)) {
         drain_lost = false;

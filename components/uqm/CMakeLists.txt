@@ -12,8 +12,9 @@ set(U ${CMAKE_CURRENT_LIST_DIR}/uqm/sc2/src)
 set(SDL ${CMAKE_CURRENT_LIST_DIR}/SDL)
 set(SDL_INC ${CMAKE_CURRENT_BINARY_DIR}/generated/sdl2)
 
-if(NOT EXISTS ${U}/uqm.c OR NOT EXISTS ${SDL}/src/video/SDL_surface.c)
-    message(FATAL_ERROR "UQM or SDL is missing. Run: git submodule update --init")
+if(NOT EXISTS ${U}/uqm.c OR NOT EXISTS ${SDL}/src/video/SDL_surface.c
+        OR NOT EXISTS ${CMAKE_CURRENT_LIST_DIR}/tremor/vorbisfile.c OR NOT EXISTS ${CMAKE_CURRENT_LIST_DIR}/ogg/src/framing.c)
+    message(FATAL_ERROR "UQM, SDL, Tremor or libogg is missing. Run: git submodule update --init")
 endif()
 
 file(GLOB_RECURSE uqm_srcs ${U}/*.c)
@@ -25,8 +26,28 @@ list(FILTER uqm_srcs EXCLUDE REGEX "/graphics/sdl/(opengl|sdl1_common|pure|sdl2_
 list(FILTER uqm_srcs EXCLUDE REGEX "/libs/log/msgbox_(win|macosx)|/libs/uio/(hashtable|memdebug)\\.c$")
 list(FILTER uqm_srcs EXCLUDE REGEX "/libs/mikmod/drv_")
 list(APPEND uqm_srcs ${U}/libs/mikmod/drv_nos.c)
-# No Vorbis decoder yet: the 3DO music, the voices and the remixes need one.
+
+# Tremor, the Vorbis decoder with integers only, and libogg: the 3DO music,
+# the voices and the remixes.
+set(TREMOR ${CMAKE_CURRENT_LIST_DIR}/tremor)
+set(OGG ${CMAKE_CURRENT_LIST_DIR}/ogg)
+set(vorbis_srcs ${OGG}/src/bitwise.c ${OGG}/src/framing.c)
+# UQM was written for an older Tremor, where OggVorbis_File.os was a pointer.
+set(OGGAUD ${CMAKE_CURRENT_BINARY_DIR}/uqm_patched/oggaud.c)
+if(NOT CMAKE_BUILD_EARLY_EXPANSION)
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${U}/libs/sound/decoders/oggaud.c)
+    file(READ ${U}/libs/sound/decoders/oggaud.c oggaud)
+    string(REPLACE "vf.os->pageno" "vf.os.pageno" oggaud_new "${oggaud}")
+    if(oggaud_new STREQUAL oggaud)
+        message(FATAL_ERROR "oggaud.c changed: look at the Tremor fix in components/uqm/CMakeLists.txt")
+    endif()
+    file(CONFIGURE OUTPUT ${OGGAUD} CONTENT "${oggaud_new}" @ONLY)
+endif()
 list(FILTER uqm_srcs EXCLUDE REGEX "/decoders/oggaud\\.c$")
+list(APPEND uqm_srcs ${OGGAUD})
+foreach(f block codebook floor0 floor1 info mapping0 mdct registry res012 sharedbook synthesis vorbisfile window)
+    list(APPEND vorbis_srcs ${TREMOR}/${f}.c)
+endforeach()
 
 # SDL's headers with the badge's SDL_config.h: they include it by quotes, from
 # their own folder, so the folder is copied.
@@ -56,25 +77,30 @@ set(port_srcs
     port/sdl2_audio.c
     port/sdl2_core.c
     port/sdl2_events.c
+    port/uqm_pad.c
     port/uqm_sdcache.c
     port/uqm_tanmatsu.c
     port/uqm_video.c
 )
 
 idf_component_register(
-    SRCS ${uqm_srcs} ${sdl_srcs} ${port_srcs}
+    SRCS ${uqm_srcs} ${sdl_srcs} ${vorbis_srcs} ${port_srcs}
     INCLUDE_DIRS port
     PRIV_INCLUDE_DIRS ${SDL_INC}
     PRIV_REQUIRES badge-bsp esp_pm esp_timer pthread sdmmc
-        tpk_audio tpk_crashlog tpk_display tpk_profiler tpk_sdlog
+        tpk_audio tpk_badge_hid tpk_crashlog tpk_display tpk_profiler tpk_sdlog
     LDFRAGMENTS linker.lf
 )
 
 set(game_srcs ${uqm_srcs} port/uqm_video.c)
 set_property(SOURCE ${game_srcs} APPEND PROPERTY COMPILE_OPTIONS -I${CMAKE_CURRENT_LIST_DIR}/port/config -I${U})
 set_property(SOURCE ${game_srcs} APPEND PROPERTY COMPILE_DEFINITIONS
-    GFXMODULE_SDL THREADLIB_SDL USE_INTERNAL_MIKMOD HAVE_ZIP ZLIB_CONST OVCODEC_NONE
+    GFXMODULE_SDL THREADLIB_SDL USE_INTERNAL_MIKMOD HAVE_ZIP ZLIB_CONST OVCODEC_TREMOR
 )
+# <tremor/ivorbisfile.h>, <ogg/ogg.h> and <ogg/config_types.h> (port/config).
+set_property(SOURCE ${vorbis_srcs} ${OGGAUD} APPEND PROPERTY COMPILE_OPTIONS
+    -I${U}/libs/sound/decoders -I${CMAKE_CURRENT_LIST_DIR} -I${OGG}/include -I${CMAKE_CURRENT_LIST_DIR}/port/config)
+set_property(SOURCE ${vorbis_srcs} APPEND PROPERTY COMPILE_DEFINITIONS HAVE_ALLOCA_H)
 # main() is started by port/uqm_tanmatsu.c. Upstream's uqm.c calls
 # Alarm_init() without including its header.
 set_property(SOURCE ${U}/uqm.c APPEND PROPERTY COMPILE_DEFINITIONS main=uqm_main)
@@ -84,7 +110,7 @@ set_property(SOURCE ${U}/uqm.c APPEND PROPERTY COMPILE_OPTIONS -include ${U}/lib
 set_property(SOURCE ${sdl_srcs} APPEND PROPERTY COMPILE_DEFINITIONS DYNAPI_NEEDS_DLOPEN)
 set_property(SOURCE ${sdl_srcs} APPEND PROPERTY COMPILE_OPTIONS -I${SDL}/src)
 # Other people's code: no warnings.
-set_property(SOURCE ${uqm_srcs} ${sdl_srcs} APPEND PROPERTY COMPILE_OPTIONS -w)
+set_property(SOURCE ${uqm_srcs} ${sdl_srcs} ${vorbis_srcs} APPEND PROPERTY COMPILE_OPTIONS -w)
 
 if(UQM_RELEASE)
     target_compile_definitions(${COMPONENT_LIB} PRIVATE UQM_RELEASE=1)

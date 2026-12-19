@@ -55,7 +55,7 @@
   1,544,944. No Vorbis decoder: MOD music only. On the PC, port/uqm_video.c
   with the real content shows the title, the menu and the fades correctly.
   First run on the badge (2026-12-19, ELF 1f10fb476, installed on the card):
-  it plays, with music; the player left through the game's own Quit and the
+  it plays, the music is clean (the human), no battle fought yet; the player left through the game's own Quit and the
   badge went back to the launcher. 137 s, no crash. The game's tasks start
   4.5 s after the boot (the 10,559-entry index is no problem). 1.5 to 32
   pictures/s (the game only draws changes), 5 to 12.5 ms to make one, mixer

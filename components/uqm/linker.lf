@@ -18,6 +18,7 @@ entries:
         sdl2_audio (default)
         sdl2_core (default)
         sdl2_events (default)
+        uqm_pad (default)
         uqm_sdcache (default)
         uqm_tanmatsu (default)
         uqm_video (default)

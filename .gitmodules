@@ -9,3 +9,11 @@
 	path = components/uqm/SDL
 	url = https://github.com/libsdl-org/SDL.git
 	shallow = true
+[submodule "components/uqm/tremor"]
+	path = components/uqm/tremor
+	url = https://gitlab.xiph.org/xiph/tremor.git
+	shallow = true
+[submodule "components/uqm/ogg"]
+	path = components/uqm/ogg
+	url = https://github.com/xiph/ogg.git
+	shallow = true

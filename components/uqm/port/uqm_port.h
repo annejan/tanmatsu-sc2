@@ -8,9 +8,13 @@
 
 #pragma once
 
+#include <SDL.h>
+
+#include <stdbool.h>
 #include <stdint.h>
 
 #include "freertos/FreeRTOS.h"
+#include "freertos/queue.h"
 #include "freertos/task.h"
 
 // Core 0 runs the game and the sound decoder, core 1 the drawing. The panel
@@ -29,6 +33,13 @@ void uqm_events_start(void);
 void uqm_events_stop(void);
 /// Queue SDL_QUIT for the game's next poll. From any task.
 void uqm_events_push_quit(void);
+
+// ---- port/uqm_pad.c ----
+/// USB game controllers and keyboards. A keyboard's keys go to bsp_queue.
+void uqm_pad_start(QueueHandle_t bsp_queue);
+void uqm_pad_stop(void);
+/// Read the pad and call `key` for each key that changed.
+void uqm_pad_poll(void (*key)(SDL_Scancode sc, bool pressed));
 
 // ---- port/sdl2_audio.c ----
 void uqm_audio_stop(void);

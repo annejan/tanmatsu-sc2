@@ -163,6 +163,7 @@ void uqm_tanmatsu_quit(void)
     if (!tpk_display_present_wait_ms(500)) {
         ESP_LOGW(TAG, "The last picture did not finish in 500 ms");
     }
+    uqm_pad_stop();
     tpk_sdlog_flush();
     tpk_sdlog_stop();
     bsp_device_restart_to_launcher();
