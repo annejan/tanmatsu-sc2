@@ -84,14 +84,17 @@
   drawing threads both blit; its image locks do not cover that list.
 - Build 4: a recursive lock around the list (patch_sdl_pixels.cmake). On the
   PC (docs/sdl-blitmap-race/race.c), 10 s runs: SDL as it is crashed 3 of 3;
-  patched, 3 of 3 survived about 10 million blits. Not on the badge yet.
+  patched, 3 of 3 survived about 10 million blits.
+  Played (2026-12-19, ELF 524c78f65, 315 s): loading a game several times, a
+  planet landing, hyperspace, an encounter with voices and a fight all good
+  and smooth (the human). No crash; the power button leaves cleanly. Mixer at
+  most 5.7% of a core; at least 19.9 MB PSRAM and 245 KB internal free.
 
 ## Lessons for the skill
 
 - tpk_profiler reads the target's control block until tpk_profiler_stop(). A
   game whose task returns before the app stops crashes it: park the task.
-  Source: uqm_tanmatsu.c uqm_tanmatsu_thread_ends(). Badge: the crash yes, the
-  fix not yet. Belongs: diagnostics.md.
+  Source: uqm_tanmatsu.c uqm_tanmatsu_thread_ends(). Badge: yes. Belongs: diagnostics.md.
 
 - Tremor and `int32_t`: with this compiler `int32_t` is `long`, so
   `ogg_int32_t` must be `int` in config_types.h. Source:
@@ -108,5 +111,4 @@
 - SDL 2.32.10 blits from two threads race, also between different surfaces
   (SDL_InvalidateMap and the list_blitmap of the destination): a NULL colour
   table in Blit1to4Key. A port whose engine blits from two threads needs the
-  lock of components/uqm/patch_sdl_pixels.cmake. Badge: the crash yes, the fix
-  not yet. Belongs: symptoms/3-crash-at-load.md.
+  lock of components/uqm/patch_sdl_pixels.cmake. Badge: yes. Belongs: symptoms/3-crash-at-load.md.
