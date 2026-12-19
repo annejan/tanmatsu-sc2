@@ -90,6 +90,9 @@
   and smooth (the human). No crash; the power button leaves cleanly. Mixer at
   most 5.7% of a core; at least 19.9 MB PSRAM and 245 KB internal free.
 
+- Release build of eb235e2 (1,697,360 bytes), played on 2026-12-19:
+  everything smooth (the human).
+
 ## Lessons for the skill
 
 - tpk_profiler reads the target's control block until tpk_profiler_stop(). A
