@@ -91,7 +91,7 @@
   most 5.7% of a core; at least 19.9 MB PSRAM and 245 KB internal free.
 
 - Release build of eb235e2 (1,697,360 bytes), played on 2026-12-19:
-  everything smooth (the human).
+  everything smooth, with a Stadia controller (the human).
 
 ## Lessons for the skill
 
