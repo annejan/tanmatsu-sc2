@@ -62,7 +62,20 @@
   under 4% of a core, at least 21.9 MB PSRAM and 306 KB internal RAM free.
   Tasks: game and sound decoder on core 0; drawing, panel and mixer on core 1.
 
+- Build 2 (2026-12-19), not on the badge yet. Tremor (main, 820fb32) and
+  libogg: 3DO music, voices, remixes. On the PC, Tremor decodes starbase.ogg
+  to within 1 of ffmpeg's samples. USB game controllers as keys
+  (port/uqm_pad.c). Debug 1,863,296 bytes, release 1,697,056. README, REUSE,
+  CI. To test: a Super Melee battle, the 3DO music (core 0 load), a pad.
+  The voice pack (115 MB) is not on this PC; its name on SourceForge is
+  uqm-0.8.0-voice.uqm.
+
 ## Lessons for the skill
+
+- Tremor and `int32_t`: with this compiler `int32_t` is `long`, so
+  `ogg_int32_t` must be `int` in config_types.h. Source:
+  port/config/ogg/config_types.h. Badge: no (compile error). Belongs:
+  scaffold/toolchain.md.
 
 - A badgelink upload of 11.5 MB timed out at 63% with the default chunk
   time-out of 0.5 s; `--chunk-timeout 5 --xfer-timeout 30` finished it in under

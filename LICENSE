@@ -12,16 +12,20 @@ part keeps its own licence:
 1. The Ur-Quan Masters (components/uqm/uqm, a git submodule) is copyright
    (c) 1992, 2002 Toys for Bob, Inc. and the UQM contributors, under the GNU
    General Public License, version 2 or later (its sc2/COPYING). It bundles
-   MikMod, under the GNU Lesser General Public License or the GNU Library
-   General Public License (see the file headers).
+   MikMod, under the GNU Library General Public License, version 2 or later,
+   and GNU getopt, under the GNU Lesser General Public License, version 2.1
+   or later.
 2. SDL 2 (components/uqm/SDL, a git submodule; its surfaces and blitters
    only) is copyright (c) Sam Lantinga and contributors, under the zlib
    licence.
-3. libpng and zlib (Espressif's component registry) are under the libpng and
+3. Tremor (components/uqm/tremor) and libogg (components/uqm/ogg), git
+   submodules, are copyright (c) 2002 Xiph.org Foundation, under the 3-clause
+   BSD licence.
+4. libpng and zlib (Espressif's component registry) are under the libpng and
    zlib licences.
-4. The Tanmatsu port (main, components/uqm/port and the build files) is
+5. The Tanmatsu port (main, components/uqm/port and the build files) is
    copyright (c) 2026 Anne Jan Brouwer, under the licence each file names.
-5. tanmatsu-port-kit (port-kit, a git submodule): each component names its
+6. tanmatsu-port-kit (port-kit, a git submodule): each component names its
    licence.
 
 The game's content (voices, dialogue, graphics, sounds and music) is
