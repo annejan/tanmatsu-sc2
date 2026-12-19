@@ -95,6 +95,7 @@
 
 - v0.1.0 (5796757), the file from GitHub Actions (sha256 6b0989c7...): checked
   on the badge, perfect (the human).
+  In the app repository: Nicolai-Electronics/app-repository#331, merged.
 
 ## Lessons for the skill
 
