@@ -93,6 +93,9 @@
 - Release build of eb235e2 (1,697,360 bytes), played on 2026-12-19:
   everything smooth, with a Stadia controller (the human).
 
+- v0.1.0 (5796757), the file from GitHub Actions (sha256 6b0989c7...): checked
+  on the badge, perfect (the human).
+
 ## Lessons for the skill
 
 - tpk_profiler reads the target's control block until tpk_profiler_stop(). A
