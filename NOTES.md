@@ -97,6 +97,13 @@
   on the badge, perfect (the human).
   In the app repository: Nicolai-Electronics/app-repository#331, merged.
 
+- 0.1.1 (26 December 2026, not on the badge yet): the pad check asked for the
+  kit's device_connected, which any unplugged USB device clears, so a pad died
+  when the mouse beside it was unplugged (found in Tyrian, tanmatsu-tyrian
+  2220cfb). Only gamepad_seen counts now. Run on a PC: raw reports of a Stadia
+  pad, a mouse and media keys through the kit's badge_hid and port/uqm_pad.c; before the
+  change the pad was dead after each unplugging, now it lives.
+
 ## Lessons for the skill
 
 - tpk_profiler reads the target's control block until tpk_profiler_stop(). A
