@@ -97,7 +97,8 @@
   on the badge, perfect (the human).
   In the app repository: Nicolai-Electronics/app-repository#331, merged.
 
-- 0.1.1 (26 December 2026, not on the badge yet): the pad check asked for the
+- 0.1.1 (26 December 2026; on the badge only a start check, to the main menu and then the credits,
+  68 s without a restart; the controller not tried by hand): the pad check asked for the
   kit's device_connected, which any unplugged USB device clears, so a pad died
   when the mouse beside it was unplugged (found in Tyrian, tanmatsu-tyrian
   2220cfb). Only gamepad_seen counts now. Run on a PC: raw reports of a Stadia

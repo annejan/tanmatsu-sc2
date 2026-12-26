@@ -5,7 +5,7 @@ of Star Control II, Toys for Bob, 1992) for the
 [Tanmatsu](https://tanmatsu.cloud) badge (ESP32-P4).
 
 Status, version 0.1.0, played on a Tanmatsu (0.1.1 only repairs the game
-controller, and was tested on a PC: `CHANGELOG.md`): the menus, Super
+controller, and was tested on a PC, with a start check on the badge: `CHANGELOG.md`): the menus, Super
 Melee, the starbase, planet landings, hyperspace, encounters, saving and
 loading, the 3DO music, the voices and a USB game controller (Stadia) work.
 Battles run at the game's own 24 pictures a second. Not tested yet: long
