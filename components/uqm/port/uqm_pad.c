@@ -72,8 +72,10 @@ void uqm_pad_poll(void (*key)(SDL_Scancode sc, bool pressed))
     last_us = now;
     badge_hid_state_t st;
     badge_hid_get_state(&st);
-    const gamepad_report_t* g         = &st.gamepad;
-    const bool              connected = st.device_connected && st.gamepad_seen;
+    const gamepad_report_t* g = &st.gamepad;
+    // Not st.device_connected: that goes when any USB device goes, also the
+    // mouse next to a pad that stays. gamepad_seen is the pad's own.
+    const bool connected = st.gamepad_seen;
     if (connected && !g->valid) {
         return;  // another report of the same device: nothing new
     }
