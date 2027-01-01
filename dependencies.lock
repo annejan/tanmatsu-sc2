@@ -403,6 +403,6 @@ direct_dependencies:
 - espressif/zlib
 - idf
 - robotman2412/pax-gfx
-manifest_hash: 6f99953f7fbc46a51762f0a7f4414446650f7908bd0e632461410640125dd057
+manifest_hash: 398c56c1abe7314303c62cf0257517be3be3138855c04bd6deb15aae3e4b14b4
 target: esp32p4
 version: 3.0.0
