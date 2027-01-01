@@ -4,8 +4,8 @@
 of Star Control II, Toys for Bob, 1992) for the
 [Tanmatsu](https://tanmatsu.cloud) badge (ESP32-P4).
 
-Status, version 0.1.0, played on a Tanmatsu (0.1.1 only repairs the game
-controller, and was tested on a PC, with a start check on the badge: `CHANGELOG.md`): the menus, Super
+Status, version 0.1.0, played on a Tanmatsu (0.1.1 and 0.1.2 only repair
+the game controller and set the volume at the start: `CHANGELOG.md`): the menus, Super
 Melee, the starbase, planet landings, hyperspace, encounters, saving and
 loading, the 3DO music, the voices and a USB game controller (Stadia) work.
 Battles run at the game's own 24 pictures a second. Not tested yet: long
@@ -48,7 +48,7 @@ The game has no mouse control.
 | Fn + Backspace | | Delete |
 | F1 | pause | pause |
 | Fn + F4 | leave the game (F10) | leave the game |
-| Volume keys | speaker volume | speaker volume |
+| Volume keys | speaker volume; the game starts at the launcher's | speaker volume |
 | Power button | back to the launcher | back to the launcher |
 
 Save your game before you press the power button. You can change the keys in

@@ -10,6 +10,7 @@ idf_component_register(
 		badge-bsp
 		pax-gfx
 		uqm
+		tpk_audio
 		tpk_sdlog
 		tpk_crashlog
 	INCLUDE_DIRS

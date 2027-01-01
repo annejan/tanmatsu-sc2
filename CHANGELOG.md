@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.2
+
+- With a Stadia controller each trigger also did what the other one does:
+  firing also used the special weapon. The right trigger only fires and the
+  left one only uses the special weapon now.
+- A gamepad with twelve numbered buttons, such as a Logitech F310 with its switch
+  at D, had its buttons in the wrong places. They are right now.
+- The game starts at the volume that is set in the launcher, and no longer at
+  the loudest. That can be a lot softer than before. The volume keys change it
+  as before.
+
 ## 0.1.1
 
 - USB gamepad: when another USB device beside the gamepad, such as a mouse,
